@@ -1,0 +1,226 @@
+/* =====================
+   ROOT VARIABLES
+===================== */
+:root {
+   --warn: #ff6b6b;
+
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --card-bg: rgba(0, 0, 0, 0.65);
+  --glass: rgba(255, 255, 255, 0.08);
+
+  --text-main: #ffffff;
+  --text-muted: #cfcfcf;
+}
+
+/* =====================
+   GLOBAL RESET
+===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* =====================
+   HEADER
+===================== */
+header {
+  padding: 35px 15px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 300;
+}
+
+/* =====================
+   CONTROLS
+===================== */
+.controls {
+  max-width: 900px;
+  margin: 20px auto 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.controls input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--glass);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.controls input::placeholder {
+  color: var(--text-muted);
+}
+
+.controls input:focus {
+  outline: 2px solid var(--primary);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.controls button {
+  padding: 12px 20px;
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.controls button:hover {
+  background: var(--primary);
+  color: #000;
+}
+
+/* =====================
+   MAIN CONTAINER
+===================== */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* =====================
+   LAW CARD
+===================== */
+.law {
+  background: var(--card-bg);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.law:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* =====================
+   LAW HEADER
+===================== */
+.law-header {
+  width: 100%;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.law-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.law-header span {
+  font-size: 1rem;
+}
+
+/* =====================
+   ACCORDION CONTENT
+===================== */
+.section {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.law.active .section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.inner {
+  padding: 20px;
+}
+
+/* =====================
+   TEXT BLOCKS
+===================== */
+.inner em {
+  color: #eee;
+  display: block;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.sub {
+  margin-top: 12px;
+  padding: 14px;
+  border-left: 4px solid var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 6px 6px 0;
+}
+
+.sub.warn {
+  border-left-color: var(--warn);
+}
+
+.sub strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--accent);
+}
+
+.sub.warn strong {
+  color: var(--warn);
+}
+
+/* =====================
+   UTILITIES
+===================== */
+.hidden {
+  display: none;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .law-header {
+    font-size: 1rem;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}

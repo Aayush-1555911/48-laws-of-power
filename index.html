@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>48 Laws of Power – Strategic Analysis</title>
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --primary:#9fd3ff;
+  --accent:#7bdff2;
+  --warn:#ff7a7a;
+
+  /* Cold + Strategic background */
+  --bg-gradient:
+    radial-gradient(circle at top,
+      #2a3b4f 0%,
+      #1a2633 45%,
+      #0f1722 100%
+    );
+
+  --card-bg:rgba(20,30,45,.72);
+  --glass:rgba(255,255,255,.08);
+
+  --text:#eaf2ff;
+  --muted:#b6c2d1;
+}
+
+/* ================= GLOBAL ================= */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  background:var(--bg-gradient);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ================= SYMBOLS ================= */
+.symbols{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.symbol{
+  position:absolute;
+  color:rgba(155,195,255,0.08);
+  font-size:2.2rem;
+  animation:float linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(120vh)}
+  to{transform:translateY(-130vh)}
+}
+
+/* ================= HEADER ================= */
+header{
+  padding:35px 15px;
+  text-align:center;
+  background:rgba(15,25,40,.6);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+h1{
+  margin:0;
+  font-size:2.4rem;
+  letter-spacing:2px;
+}
+
+.subtitle{
+  color:var(--accent);
+  margin-top:6px;
+}
+
+/* ================= CONTROLS ================= */
+.controls{
+  max-width:900px;
+  margin:20px auto 0;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+input,button{
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  font-size:1rem;
+}
+
+input{
+  flex:1;
+  background:var(--glass);
+  color:#fff;
+}
+
+button{
+  background:var(--glass);
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:var(--primary);
+  color:#000;
+}
+
+/* ================= CONTENT ================= */
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.law{
+  background:var(--card-bg);
+  margin-bottom:16px;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.law-header{
+  width:100%;
+  padding:18px;
+  background:none;
+  border:none;
+  color:var(--primary);
+  font-size:1.05rem;
+  font-weight:bold;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+}
+
+.section{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s ease;
+  background:rgba(10,20,35,.5);
+}
+
+.inner{padding:20px}
+
+.sub{
+  margin-top:12px;
+  padding:14px;
+  border-left:4px solid var(--accent);
+  background:rgba(255,255,255,.05);
+}
+
+.sub.warn{border-color:var(--warn)}
+
+.hidden{display:none}
+
+@media(max-width:600px){
+  h1{font-size:2rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SYMBOL BACKGROUND -->
+<div class="symbols" id="symbols"></div>
+
+<header>
+  <h1>48 LAWS OF POWER</h1>
+  <p class="subtitle">Cold Strategy • Psychology • History</p>
+
+  <div class="controls">
+    <input id="search" placeholder="Search a law..." onkeyup="filter()">
+    <button onclick="toggleAll(true)">Expand All</button>
+    <button onclick="toggleAll(false)">Collapse All</button>
+  </div>
+</header>
+
+<div class="container" id="laws"></div>
+
+<script>
+/* ===== SYMBOLS ===== */
+const symbols=["∞","△","✦","⌬","⟁","◇","☉","◈"];
+const bg=document.getElementById("symbols");
+for(let i=0;i<35;i++){
+  const s=document.createElement("div");
+  s.className="symbol";
+  s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=25+Math.random()*25+"s";
+  s.style.fontSize=1.6+Math.random()*2.5+"rem";
+  bg.appendChild(s);
+}
+
+/* ===== ALL 48 LAWS (SUMMARIZED) ===== */
+const laws=[
+[1,"Never Outshine the Master","Make superiors feel secure.","Galileo challenged authority.","Ego protects status.","Outshine only to replace."],
+[2,"Never Trust Friends Too Much","Emotion weakens judgment.","Caesar trusted Brutus.","Familiarity breeds betrayal.","Test loyalty."],
+[3,"Conceal Your Intentions","Hidden plans avoid sabotage.","Apple secrecy.","Predictability invites attack.","Use false signals."],
+[4,"Always Say Less","Silence creates authority.","Buffett’s restraint.","Words reduce power.","Speak when needed."],
+[5,"Guard Reputation","Image controls power.","Napoleon’s legend.","Perception beats truth.","Don’t overreact."],
+[6,"Court Attention","Visibility creates influence.","Musk stays visible.","Attention shapes narrative.","Avoid spotlight when weak."],
+[7,"Get Others to Work","Leverage effort.","Edison used teams.","Efficiency is power.","Don’t abuse."],
+[8,"Make Others Come to You","Control movement.","Kings summoned nobles.","Need shows weakness.","Act when urgent."],
+[9,"Win Through Actions","Results silence critics.","Rosa Parks.","Actions bypass ego.","Debate if safe."],
+[10,"Avoid the Unhappy","Misery spreads.","Napoleon avoided pessimists.","Emotion is contagious.","Hardship ≠ toxic."],
+[11,"Make Yourself Needed","Dependency equals security.","Bismarck.","People protect assets.","Avoid fear."],
+[12,"Selective Honesty","Truth disarms.","Con artists.","Trust lowers guard.","Over-honesty exposes."],
+[13,"Appeal to Self-Interest","Benefit motivates.","Machiavelli.","People act for gain.","Idealists differ."],
+[14,"Pose as Friend","Information is power.","Court spies.","People talk freely.","Paranoia risk."],
+[15,"Crush Enemies Fully","Half measures invite revenge.","Rome vs Carthage.","Memory fuels revenge.","Mercy sometimes works."],
+[16,"Use Absence","Scarcity creates value.","Luxury brands.","Rarity increases desire.","Disappear too long = forgotten."],
+[17,"Be Unpredictable","Chaos confuses enemies.","Napoleon tactics.","Brains fear randomness.","Too much chaos breaks trust."],
+[18,"Avoid Isolation","Isolation blinds.","Fallen dictators.","Networks = power.","Short retreat ok."],
+[19,"Know Your Target","Wrong enemy ruins you.","Nixon vs media.","Egos differ.","Stay neutral if unsure."],
+[20,"Stay Independent","Commitment limits options.","Elizabeth I.","Freedom preserves leverage.","Some alliances necessary."],
+[21,"Play the Fool","Underestimation is advantage.","Einstein.","Ego blinds.","Overuse harms image."],
+[22,"Use Surrender","Time favors patience.","Mao.","Yield to win later.","Pride blocks retreat."],
+[23,"Focus Forces","Concentration beats spread.","Rockefeller.","Focus multiplies power.","Explore early."],
+[24,"Perfect Courtier","Master subtle politics.","French courts.","Charm protects.","Flattery can fail."],
+[25,"Recreate Yourself","Identity is flexible.","David Bowie.","Narratives reshape reality.","Too much change confuses."],
+[26,"Keep Hands Clean","Avoid dirty work.","Crime bosses.","Distance protects image.","Trails still exist."],
+[27,"Create Belief","Faith beats logic.","Brand cults.","Belonging motivates.","Collapse if leader fails."],
+[28,"Act Boldly","Confidence persuades.","Alexander.","Boldness attracts support.","Recklessness kills."],
+[29,"Plan to the End","See consequences.","Napoleon Russia.","Short sight destroys.","Adapt if needed."],
+[30,"Make It Look Easy","Effortless = mastery.","Federer.","Ease impresses.","Hiding effort misleads."],
+[31,"Control Choices","Limit options.","Political framing.","Illusion of freedom.","Too obvious backfires."],
+[32,"Play to Fantasy","People escape reality.","Hollywood.","Dreams inspire loyalty.","Reality returns."],
+[33,"Find Weaknesses","Everyone has pressure points.","Hoover files.","Human flaws universal.","Overuse creates enemies."],
+[34,"Act Like Royalty","Self-respect commands respect.","Kings’ rituals.","Confidence reflects outward.","Arrogance isolates."],
+[35,"Master Timing","Wrong time ruins action.","Napoleon winter.","Patience multiplies force.","Delay loses chance."],
+[36,"Ignore What You Can’t Have","Neglect removes power.","Stoics.","Detachment wins.","Some fights necessary."],
+[37,"Create Spectacle","Visuals control memory.","Roman games.","Drama moves masses.","Substance still needed."],
+[38,"Blend In","Difference attracts attack.","Spies.","Conformity protects.","Break rules when strong."],
+[39,"Stir Emotions","Anger clouds logic.","Media outrage.","Emotion lowers IQ.","Chaos escapes control."],
+[40,"Despise Free Gifts","Free creates obligation.","Political favors.","Nothing is free.","Gifts can bond."],
+[41,"Create Your Own Path","Avoid comparison.","Alexander vs Philip.","Legacy needs originality.","Learn from past."],
+[42,"Strike the Leader","Group collapses.","Captured generals.","Power concentrates.","Some systems adapt."],
+[43,"Win Hearts","Force breeds rebellion.","Mandela.","Psychological loyalty lasts.","Strength sometimes needed."],
+[44,"Mirror","Reflection disarms.","Negotiation tactics.","Similarity builds trust.","Fails vs manipulators."],
+[45,"Change Slowly","Sudden change scares.","Augustus.","Gradual feels safe.","Urgency exists."],
+[46,"Show Imperfection","Flaws humanize.","Lincoln.","Perfection creates envy.","Too many flaws weaken."],
+[47,"Know When to Stop","Overreach destroys.","Napoleon.","Greed kills gains.","Calculated risk grows."],
+[48,"Be Formless","Adapt endlessly.","Netflix evolution.","Rigidity breaks.","Structure still needed."]
+];
+
+/* ===== RENDER ===== */
+const box=document.getElementById("laws");
+function render(list){
+box.innerHTML="";
+list.forEach(l=>{
+box.innerHTML+=`
+<div class="law" data="${l.join(' ').toLowerCase()}">
+<button class="law-header" onclick="toggle(this)">
+Law ${l[0]}: ${l[1]} <span>▼</span>
+</button>
+<div class="section">
+<div class="inner">
+<p><em>${l[2]}</em></p>
+<div class="sub"><strong>Example:</strong> ${l[3]}</div>
+<div class="sub"><strong>Psychology:</strong> ${l[4]}</div>
+<div class="sub warn"><strong>Reversal:</strong> ${l[5]}</div>
+</div>
+</div>
+</div>`;
+});
+}
+render(laws);
+
+/* ===== FUNCTIONS ===== */
+function toggle(b){
+const p=b.parentElement;
+const s=b.nextElementSibling;
+p.classList.toggle("active");
+s.style.maxHeight=p.classList.contains("active")?s.scrollHeight+"px":null;
+}
+
+function toggleAll(e){
+document.querySelectorAll(".law").forEach(l=>{
+const s=l.querySelector(".section");
+l.classList.toggle("active",e);
+s.style.maxHeight=e?s.scrollHeight+"px":null;
+});
+}
+
+function filter(){
+const q=search.value.toLowerCase();
+document.querySelectorAll(".law").forEach(l=>{
+l.classList.toggle("hidden",!l.dataset.includes(q));
+});
+}
+</script>
+
+</body>
+</html>
